@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="เครื่องมือตรวจสอบ Public IP, IPv4, IPv6, ISP, ตำแหน่งโดยประมาณ, DNS และข้อมูล Browser">
+  <title>IP Insight — ตรวจสอบ IP Address</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./"><span class="brand-icon">◎</span><span>IP<span class="brand-accent">Insight</span><small>NETWORK TOOLKIT</small></span></a>
+  <nav><a href="#my-ip">IP ของฉัน</a><a href="#lookup">ค้นหา IP</a><a href="#tools">เครื่องมือ</a></nav>
+  <button id="themeToggle" class="icon-btn" aria-label="เปลี่ยนธีม">☼</button>
+</header>
+<main>
+  <section class="hero" id="my-ip">
+    <div class="eyebrow"><span class="pulse"></span> YOUR NETWORK OVERVIEW</div>
+    <h1>รู้จัก IP และเครือข่าย<br><span class="gradient">ของคุณให้มากขึ้น</span></h1>
+    <p class="hero-sub">ตรวจสอบ Public IP, ผู้ให้บริการอินเทอร์เน็ต, ตำแหน่งโดยประมาณ และข้อมูลเครือข่ายจากเบราว์เซอร์ของคุณ</p>
+    <div class="ip-card">
+      <div class="ip-card-top"><span>PUBLIC IP ADDRESS</span><span id="status" class="status">กำลังตรวจสอบ…</span></div>
+      <div class="ip-main"><strong id="myIp">กำลังโหลด</strong><button class="copy-btn" data-copy="myIp" title="คัดลอก IP">▢ คัดลอก</button></div>
+      <div class="ip-meta"><span id="ipVersion">IP version —</span><span id="ipCountry">ประเทศ —</span><span id="ipIsp">ISP —</span></div>
+    </div>
+    <div class="hero-actions"><button class="btn btn-primary" id="refreshBtn">↻ ตรวจสอบอีกครั้ง</button><button class="btn btn-ghost" id="copyAllBtn">คัดลอกข้อมูลทั้งหมด</button></div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><div><div class="eyebrow">NETWORK DETAILS</div><h2>รายละเอียดเครือข่าย</h2></div><span class="muted" id="updatedAt">รอข้อมูล…</span></div>
+    <div class="stats-grid">
+      <article class="panel"><div class="panel-label">ประเทศ / Country</div><div class="panel-value" id="country">—</div><div class="panel-note" id="continent">—</div></article>
+      <article class="panel"><div class="panel-label">เมือง / City</div><div class="panel-value" id="city">—</div><div class="panel-note" id="region">—</div></article>
+      <article class="panel"><div class="panel-label">ผู้ให้บริการ / ISP</div><div class="panel-value compact" id="isp">—</div><div class="panel-note" id="org">—</div></article>
+      <article class="panel"><div class="panel-label">ASN</div><div class="panel-value compact" id="asn">—</div><div class="panel-note" id="asnName">—</div></article>
+      <article class="panel"><div class="panel-label">Timezone</div><div class="panel-value compact" id="timezone">—</div><div class="panel-note" id="utc">—</div></article>
+      <article class="panel"><div class="panel-label">พิกัดโดยประมาณ</div><div class="panel-value compact" id="coords">—</div><div class="panel-note" id="postal">—</div></article>
+    </div>
+  </section>
+
+  <section class="section two-col">
+    <article class="panel map-panel">
+      <div class="section-heading"><div><div class="eyebrow">GEOLOCATION</div><h2>ตำแหน่ง IP โดยประมาณ</h2></div><span class="tag">ไม่ใช่ GPS</span></div>
+      <div id="mapPlaceholder" class="map-placeholder">แผนที่จะแสดงเมื่อได้รับพิกัดจาก API</div>
+      <a id="mapLink" class="text-link" target="_blank" rel="noopener">เปิดพิกัดใน OpenStreetMap ↗</a>
+      <p class="fineprint">ตำแหน่งจาก IP เป็นเพียงการประมาณระดับเครือข่าย อาจคลาดเคลื่อนจากตำแหน่งจริง และไม่สามารถระบุบ้านหรือบุคคลได้</p>
+    </article>
+    <article class="panel">
+      <div class="eyebrow">CONNECTION TEST</div><h2>การเชื่อมต่อ</h2>
+      <div class="detail-row"><span>IPv4</span><strong id="ipv4">กำลังตรวจสอบ…</strong></div>
+      <div class="detail-row"><span>IPv6</span><strong id="ipv6">กำลังตรวจสอบ…</strong></div>
+      <div class="detail-row"><span>เวลาตอบสนอง API</span><strong id="latency">—</strong></div>
+      <div class="detail-row"><span>สถานะการเชื่อมต่อ</span><strong id="online">—</strong></div>
+      <button class="btn btn-ghost full" id="testBtn">ทดสอบการเชื่อมต่ออีกครั้ง</button>
+    </article>
+  </section>
+
+  <section class="section" id="lookup">
+    <div class="section-heading"><div><div class="eyebrow">IP LOOKUP</div><h2>ค้นหาข้อมูล IP Address</h2><p class="muted">ค้นหา IPv4 หรือ IPv6 สาธารณะเพื่อดูข้อมูลเครือข่าย</p></div></div>
+    <form id="lookupForm" class="lookup-form"><input id="lookupInput" placeholder="ตัวอย่าง 8.8.8.8 หรือ 2001:4860:4860::8888" autocomplete="off"><button class="btn btn-primary" type="submit">ค้นหา IP →</button></form>
+    <div id="lookupError" class="error" role="alert"></div>
+    <div id="lookupResult" class="panel lookup-result hidden">
+      <div class="result-head"><div><div class="eyebrow">LOOKUP RESULT</div><h3 id="resultIp">—</h3></div><button class="copy-btn" data-copy="resultIp">คัดลอก</button></div>
+      <div id="resultGrid" class="result-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="section-heading"><div><div class="eyebrow">BROWSER & UTILITIES</div><h2>ข้อมูลอุปกรณ์และเครื่องมือ</h2></div></div>
+    <div class="two-col">
+      <article class="panel"><h3>ข้อมูล Browser</h3>
+        <div class="detail-row"><span>Browser / User Agent</span><strong id="browser">—</strong></div>
+        <div class="detail-row"><span>ระบบปฏิบัติการ</span><strong id="os">—</strong></div>
+        <div class="detail-row"><span>ภาษา</span><strong id="language">—</strong></div>
+        <div class="detail-row"><span>ขนาดหน้าจอ</span><strong id="screen">—</strong></div>
+        <div class="detail-row"><span>เขตเวลาเครื่อง</span><strong id="localTz">—</strong></div>
+        <div class="detail-row"><span>คุกกี้</span><strong id="cookies">—</strong></div>
+      </article>
+      <article class="panel"><h3>DNS Lookup</h3><p class="muted small">ตรวจสอบระเบียน DNS ผ่าน Google Public DNS-over-HTTPS</p>
+        <form id="dnsForm" class="dns-form"><input id="dnsInput" placeholder="โดเมน เช่น example.com"><select id="dnsType"><option value="A">A</option><option value="AAAA">AAAA</option><option value="MX">MX</option><option value="TXT">TXT</option><option value="NS">NS</option><option value="CNAME">CNAME</option></select><button class="btn btn-primary" type="submit">ค้นหา</button></form>
+        <div id="dnsError" class="error"></div><pre id="dnsResult" class="code-output">ผลลัพธ์ DNS จะแสดงที่นี่</pre>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><div><div class="eyebrow">LOCAL HISTORY</div><h2>ประวัติการค้นหาในอุปกรณ์นี้</h2></div><button id="clearHistory" class="text-button">ล้างประวัติ</button></div>
+    <div id="historyList" class="panel history-list"><p class="muted">ยังไม่มีประวัติการค้นหา</p></div>
+  </section>
+
+  <section class="notice"><strong>หมายเหตุเรื่องความเป็นส่วนตัว</strong><p>เว็บนี้ทำงานแบบ Static บน GitHub Pages ข้อมูล IP/ตำแหน่งได้มาจากผู้ให้บริการ API ภายนอก การค้นหา DNS ส่งชื่อโดเมนไปยัง Google Public DNS ข้อมูลประวัติเก็บไว้ใน Local Storage ของเบราว์เซอร์เท่านั้น ไม่มีระบบบัญชีหรือฐานข้อมูลของเว็บไซต์นี้</p></section>
+</main>
+<footer><span>IP Insight · Static Network Toolkit</span><span>Hosted with GitHub Pages · ไม่เกี่ยวข้องกับ Thaiware</span></footer>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
